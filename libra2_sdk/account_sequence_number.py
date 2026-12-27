@@ -177,7 +177,8 @@ class Test(unittest.IsolatedAsyncioTestCase):
         )
         patcher.start()
 
-        rest_client = RestClient("https://fullnode.devnet.aptoslabs.com/v1")
+        rest_client = RestClient("http://127.0.0.1:8080/v1")
+        rest_client.current_timestamp = unittest.mock.AsyncMock(return_value=1)
         account_sequence_number = AccountSequenceNumber(
             rest_client, AccountAddress.from_str("0xf")
         )
