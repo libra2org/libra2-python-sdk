@@ -1,4 +1,9 @@
 # Libra2 Python SDK
+
+## Connect an agent
+
+Start with the [Libra2 developer handbook](https://github.com/libra2org/libra2-docs#readme). The [ALink reference clients](https://github.com/libra2org/libra2-core/tree/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent) are separate examples in Core. Run `./genesis v110-alink` there after the lab build to test mutually authenticated quotes. A quote grants no spending permission. Keep wallet signing credentials outside model context.
+
 [![Discord][discord-image]][discord-url]
 [![PyPI Package Version][pypi-image-version]][pypi-url]
 [![PyPI Package Downloads][pypi-image-downloads]][pypi-url]
