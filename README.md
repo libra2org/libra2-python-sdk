@@ -92,3 +92,15 @@ This project follows [semver](https://semver.org/) as closely as possible
 [pypi-url]: https://pypi.org/project/libra2-sdk
 [discord-image]: https://img.shields.io/discord/945856774056083548?label=Discord&logo=discord&style=flat~~~~
 [discord-url]: https://discord.gg/aptosnetwork
+
+### AgentOrg and ALink 0.4.0
+
+[This offline example](examples/agent_org_link.py) runs either side of a single-order
+conversation. Use the [Core laboratory](https://github.com/libra2org/libra2-core/tree/main/protocols/institution)
+with sibling SDK checkouts. Run `./genesis v120-interoperability` in Core.
+Each invocation reads one compact JSON command from standard input in an
+owner-only mailbox. Initialize a fresh mailbox per order, provision the
+ten-element grant locally and keep the mailbox through reconciliation.
+The example signs proposals and verifies responses. It never holds treasury
+credentials. Only stopped-ledger verification establishes native settlement.
+Keep the generated keys and mailboxes out of version control.
