@@ -1,4 +1,4 @@
-"""ALink 0.5 loopback mTLS transport. Uses PyNaCl.
+"""ALink 0.5 and 0.6 loopback mTLS transport. Uses PyNaCl.
 The service supervisor owns authorization and the durable request journal.
 """
 
@@ -21,6 +21,13 @@ BOUND = 65536
 def require(ok, reason="invalid ALink frame"):
     if not ok:
         raise ValueError(reason)
+
+
+def profile(c):
+    # Version is a local policy decision. Never retry at a weaker version.
+    v = c.get("alink", VERSION)
+    require(v in (VERSION, "0.6.0"), "unsupported ALink profile")
+    return v
 
 
 def encode(obj):
@@ -85,7 +92,7 @@ def request(c, k, peer, method, params):
     return sign(
         k,
         dict(
-            version=VERSION,
+            version=profile(c),
             domain=c["domain"],
             actor=c["actor"],
             to=peer,
@@ -105,7 +112,7 @@ def validate(packet, c, cert):
     require(set(b) == set("actor domain expires id method params to version".split()))
     require(
         b["domain"] == c["domain"]
-        and b["version"] == VERSION
+        and b["version"] == profile(c)
         and re.fullmatch("[0-9a-f]{32}", b["id"])
     )
     now = int(time.time())
@@ -117,7 +124,7 @@ def result(c, k, req, value):
     return sign(
         k,
         dict(
-            version=VERSION,
+            version=profile(c),
             domain=c["domain"],
             actor=c["actor"],
             request=digest(req),
@@ -133,7 +140,7 @@ def accept(c, peer, req, packet):
         set(b) == set("version domain actor request expires result".split())
         and b["domain"] == c["domain"]
         and b["actor"] == peer
-        and b["version"] == VERSION
+        and b["version"] == profile(c)
     )
     require(
         b["request"] == digest(req)
