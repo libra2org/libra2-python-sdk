@@ -1,4 +1,4 @@
-"""ALink 0.5 and 0.6 loopback mTLS transport. Uses PyNaCl.
+"""ALink 0.5, 0.6 and 0.7 loopback mTLS transport. Uses PyNaCl.
 The service supervisor owns authorization and the durable request journal.
 """
 
@@ -26,7 +26,7 @@ def require(ok, reason="invalid ALink frame"):
 def profile(c):
     # Version is a local policy decision. Never retry at a weaker version.
     v = c.get("alink", VERSION)
-    require(v in (VERSION, "0.6.0"), "unsupported ALink profile")
+    require(v in (VERSION, "0.6.0", "0.7.0"), "unsupported ALink profile")
     return v
 
 
